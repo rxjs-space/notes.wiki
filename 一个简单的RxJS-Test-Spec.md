@@ -93,4 +93,4 @@ Array里面是这样的：
 [rxjs-typescript-starter]: https://github.com/rxjs-space/rxjs-typescript-starter
 [index.spec.ts]: https://github.com/rxjs-space/rxjs-typescript-starter/blob/master/src/index.spec.ts
 [rxjs/src/testing源码]: https://github.com/ReactiveX/rxjs/tree/master/src/
-[operator文档]: http://reactivex.io/rxjs/class/es6/Observable.js~Observable.html#static-method-interval
+[operator文档]: http://reactivex.io/rxjs/class/es6/Observable.js~Observable.html
