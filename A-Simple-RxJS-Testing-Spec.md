@@ -75,7 +75,7 @@ testDoc提到4条Basic Method。这里先接触一下`expectObservable(actual: O
 4. 然后用`scheduler.expectObservable($ToTest$)`将`$ToTest$`转换为marble string，并用toBe与expeted marble sring对比。  
 5. `scheduler.flush();`启动虚拟时间机器。  
 运行`npm test`，看到`Executed 1 of 1 SUCCESS`。  
-把更改values的数据，比如`d:4`，之后，看到`Executed 1 of 1 (1 FAILED) ERROR`，以及一长串`Expected [...] to equal [...]`。  
+更改values的数据，比如`d:4`，之后，看到`Executed 1 of 1 (1 FAILED) ERROR`，以及一长串`Expected [...] to equal [...]`。  
 Array里面是这样的：  
 `Object({ frame: 20, notification: Notification({ kind: 'N', value: 0, exception: undefined, hasValue: true }) })`  
 意思就是在frame 20的时候，传递的数据是`0`。  
