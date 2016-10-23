@@ -1,38 +1,18 @@
-###参考：
-1. [Writing Marble Tests][] (下文简称testDoc)
-2. [interval operator文档][]
-3. [interval operator源码测试][]
-4. [rxjs/src/testing源码][]
-
-
-###运行示例测试：
-1. Clone the repo: [rxjs-typescript-starter][]  
-    该repo的dependencies中包含：rxjs, webpack, typescript, jasmine, karma。  
-2. 在src文件夹下，创建*.spec.ts文件。
-    比如[index.spec.ts][]包含下面代码：  
-
-        import { Observable, TestScheduler } from 'rxjs';
-        describe('Observable.interval', () => {
-          it('should emit the first value at timeFrame x (x is the interval)', () => {
-            const scheduler = new TestScheduler((a, b) => expect(a).toEqual(b));
-            const values = {a: 0, b: 1, c: 2, d: 3}
-            const expectedStream = '--a-b-c-(d|)'
-            const $ToTest$ = Observable.interval(20, scheduler).take(4)
-            scheduler.expectObservable($ToTest$).toBe(expectedStream, values)
-            scheduler.flush();
-          })
-        })  
-
-3. 在命令行运行`npm test`。  
-
 ###写作原因：
+Testing可以帮助深入了解RxJS。   
 RxJS文档中没有说明如何创建测试环境，也没有完整的测试示例repo供参考。  
 此外，hot, cold两个helper function，在rxjs/src/testing里面找不到。其实是要用TestScheduler.createHot|ColdObservable。  
 在`new TestScheduler`的时候需要一个assertDeepEqual，rxjs没有提供。  
-而且，在testDoc中，有一句：
+而且，在[Writing Marble Tests][] (下文简称testDoc)中，有一句：
 > The TestScheduler will **_automatically_** flush at the end of your jasmine it block.  
 
 实际上并非如此，至少我是需要在it block最后手动`scheduler.flush();`。
+
+###参考：
+1. [Writing Marble Tests][]
+2. [interval operator文档][]
+3. [interval operator源码测试][]
+4. [rxjs/src/testing源码][]
 
 ###相关基本概念：
 * observer: 是一个Object，有3个callback function，形如{next: functionNext, error: functionError, complete: functionComplete}。error和complete不是必要的，即只有next的{next: functionNext}也是一个合法的observer。
@@ -56,6 +36,26 @@ RxJS文档中没有说明如何创建测试环境，也没有完整的测试示�
     `'a-b-c---(d|)', value: {a: 1, b: 'a', c: {x: 6}, d: [3, 5]}`  
     marble string的最小时间单位是10 frames（虚拟时间，相当于10 ms），即string上面的1个字符占用10 frames。
     `-`代表什么都没发生；`字母`代表一个数据；`|`代表`complete`；`()`代表同时，`(d|)`即数`d`和`complete`同时发生；`#`代表`error`；`^`代表起始（后续文章中会对`^`详细说明）。values是每个字母对应的具体数据。  
+
+###运行示例测试：
+1. Clone the repo: [rxjs-typescript-starter][]  
+    该repo的dependencies中包含：rxjs, webpack, typescript, jasmine, karma。  
+2. 在src文件夹下，创建*.spec.ts文件。
+    比如[index.spec.ts][]包含下面代码：  
+
+        import { Observable, TestScheduler } from 'rxjs';
+        describe('Observable.interval', () => {
+          it('should emit the first value at timeFrame x (x is the interval)', () => {
+            const scheduler = new TestScheduler((a, b) => expect(a).toEqual(b));
+            const values = {a: 0, b: 1, c: 2, d: 3}
+            const expectedStream = '--a-b-c-(d|)'
+            const $ToTest$ = Observable.interval(20, scheduler).take(4)
+            scheduler.expectObservable($ToTest$).toBe(expectedStream, values)
+            scheduler.flush();
+          })
+        })  
+
+3. 在命令行运行`npm test`。  
 
 ###示例代码说明：
 testDoc提到4条Basic Method。这里先接触一下`expectObservable(actual: Observable<T>).toBe(marbles: string, values?: object, error?: any)`。
