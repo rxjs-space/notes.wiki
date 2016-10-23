@@ -15,7 +15,14 @@ RxJS文档中没有说明如何创建测试环境，也没有完整的测试示�
 4. [rxjs/src/testing源码][]
 
 ###相关基本概念：
-* observer: 是一个Object，有3个callback function，形如{next: functionNext, error: functionError, complete: functionComplete}。error和complete不是必要的，即只有next的{next: functionNext}也是一个合法的observer。
+* observer: 是一个Object，有3个callback function，形如
+
+        {
+          next: functionNext, 
+          error: functionError, 
+          complete: functionComplete
+        }
+    。error和complete不是必要的，即只有next的`{next: functionNext}`也是一个合法的observer。
 * observable： 主要任务是在某个时间点，调用observer的某个callback，并传送数据（数据可以是null, undefined）。
     下面的observable会在0 ms的时候，传送`1`并调用observer.next，在20 ms(不准确，姑且认为是在20 ms)的时候，传送`'a'`并调用observer.next，以此类推。
     可以认为observable是一个function，以observer为参数，在observable里面会调用observer的callback，同时传送数据。  
