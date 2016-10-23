@@ -23,8 +23,8 @@ RxJS文档中没有说明如何创建测试环境，也没有完整的测试示�
           complete: functionComplete
         }
     。error和complete不是必要的，即只有next的`{next: functionNext}`也是一个合法的observer。
-* observable： 主要任务是在某个时间点，调用observer的某个callback，并传送数据（数据可以是null, undefined）。
-    下面的observable会在0 ms的时候，传送`1`并调用observer.next，在20 ms(不准确，姑且认为是在20 ms)的时候，传送`'a'`并调用observer.next，以此类推。
+* observable： 主要任务是在某个时间点，调用observer的某个callback，并传送数据（数据可以是null, undefined）。  
+    下面的observable会在0 ms的时候，传送`1`并调用observer.next，在20 ms(不准确，姑且认为是在20 ms)的时候，传送`'a'`并调用observer.next，以此类推。  
     可以认为observable是一个function，以observer为参数，在observable里面会调用observer的callback，同时传送数据。  
 
         observable = (observer) => {
@@ -37,11 +37,12 @@ RxJS文档中没有说明如何创建测试环境，也没有完整的测试示�
     当然，实际的observable的构造要复杂得多，而且调用observable并不是以observable(observer)的方式，  
     而是以observable.subscribe(observer)的方式，即在subscribe()之后，observable开始运作。
 
-* TestScheduler: 是一个虚拟时间机器。Observable可以挂靠并运行在这个虚拟时间机器上，像上面这个80 ms的observable，可以在一瞬间完成。
+* TestScheduler: 是一个虚拟时间机器。Observable可以挂靠并运行在这个虚拟时间机器上，像上面这个80 ms的observable，可以在一瞬间完成。  
     挂靠方式是在创建observable的时候，将TestScheduler作为observable的一个参数。
-* Marble String: 一个observable的数据传递，可以用marble string来表达。上面的observable用marble string写出来就是：  
+* Marble String: 一个observable的数据传递，可以用marble string来表达。
+    上面的observable用marble string写出来就是：  
     `'a-b-c---(d|)', value: {a: 1, b: 'a', c: {x: 6}, d: [3, 5]}`  
-    marble string的最小时间单位是10 frames（虚拟时间，相当于10 ms），即string上面的1个字符占用10 frames。
+    marble string的最小时间单位是10 frames（虚拟时间，相当于10 ms），即string上面的1个字符占用10 frames。  
     `-`代表什么都没发生；`字母`代表一个数据；`|`代表`complete`；`()`代表同时，`(d|)`即数`d`和`complete`同时发生；`#`代表`error`；`^`代表起始（后续文章中会对`^`详细说明）。values是每个字母对应的具体数据。  
 
 ###运行示例测试：
