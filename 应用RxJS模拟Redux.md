@@ -62,8 +62,8 @@ Subscription以`_`结尾，如`ultimate_`。
 比如，外部推`INCREASE`给action$$，`INCREASE`被map成一个fn`(state)=>state+1`，这个fn被scan成一个新的state，如果上一个state是0的话，这个新的state就是1，这个state再被推给state$$，再转推给console.log。  
 
 为什么不直接将action映射成state，而是将action映射成changeFn呢？  
-如果要把action map成state，每次map操作都要通过`state$$.getValue()`来获取currentState，就像在一个function里面使用一个global变量。   
-而将action映射成changeFn更容易测试。   
+如果要把action映射成state，每次映射操作都要通过`state$$.getValue()`来获取currentState，这就像在一个function里面使用一个global变量。   
+而将action映射成changeFn，映射过程没有外部变量，更容易测试。   
 
 
 代码：  
