@@ -1,3 +1,5 @@
+初稿日期：2016年10月25日
+
 ## 写作原因/目的
 大家可能听过或是正在用[Redux][]这个库。   
 应用Redux，我们不再直接修改app state，而是把app state存放在一个store里面，通过store.dispatch(action)来发送action，而后触发一个reducer函数（reducer是一个pure function），这个reducer函数依据action来改变app state，再用store.subscribe()把app state推送出去。   
