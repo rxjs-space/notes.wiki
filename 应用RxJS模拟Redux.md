@@ -165,6 +165,8 @@ Observable.fromEvent(decButton, 'click')
 [Redux][]  
 [RxJS官方教程 - State Stores][]  
 [RxJS Doc在github上的源码][]  
+[官方文档][]
+[scan operator][]
 
 
 Happy coding！
