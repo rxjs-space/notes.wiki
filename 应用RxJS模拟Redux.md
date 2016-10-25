@@ -20,11 +20,12 @@ rxjs的文档里就有答案，不过在reactivex.io/rxjs里面找不到，而�
 
 
 ## 相关概念
+以下为粗略理解，具体参见[官方文档][]。
 1. Observer：一个Object，里面有3个callback，形如{next: nextFn, error: errorFn, complete: completeFn}，3个callback都不是必须的。  
 2. Observable：定义某个时点通过调用observer.callback(v)来推送数据v，可以推无数个数据，通过subscribe()来启动执行，即使不给subscribe()传入任何参数。  
 3. Subject：既是一个Observer（有next callback），又是一个Observable（将数据转推出去）。  
 4. BehaviorSubject：是一个Subject，能留存最后一个数据；创建时需指定初始数据；可以通过getValue()获取留存的最后一个数据。（RxJS version 5文档中没提getValue()）    
-5. scan operator：如果把Observable推送的数据流类比成Array的话，scan operator就是Array.reduce。  
+5. [scan operator][]：如果把Observable推送的数据流类比成Array的话，scan operator就是Array.reduce。  
 
 示例：
 ```js
@@ -172,4 +173,5 @@ Happy coding！
 [Redux]: https://github.com/reactjs/redux#the-gist
 [RxJS Doc在github上的源码]: https://github.com/ReactiveX/rxjs/tree/master/doc#rxjs-official-docs-at-httpreactivexiorxjs
 [repo]: https://github.com/rxjs-space/rxjs-typescript-starter
-
+[官方文档]: http://reactivex.io/rxjs/manual/overview.html
+[scan operator]: http://reactivex.io/rxjs/class/es6/Observable.js~Observable.html#instance-method-scan
