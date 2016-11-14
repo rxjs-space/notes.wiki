@@ -49,7 +49,7 @@ RxJS的文档里就有答案，就在这里：[RxJS官方教程 - State Stores][
 水平所限，难免有错漏，请大家多指教。另外，我写的比较啰嗦，请大家多包涵。  
 
 ## 相关概念
-以下为粗略理解，具体参见[官方文档][]。
+以下为粗略理解，具体参见[官方文档][]。  
 1. `Observer`：是一个Object，里面有3个Callback，形如`{next: nextFn, error: errorFn, complete: completeFn}`。   
   3个Callback都不是必须的。   
   示例：
@@ -221,7 +221,6 @@ const clicks_ = Observable.merge(incButtonClick$, decButtonClick$)
 ## 参考
 [redux][]  
 [RxJS官方教程 - State Stores][]  
-[RxJS Doc在github上的源码][]  
 [官方文档][]
 [scan运算符][]
 
