@@ -8,5 +8,5 @@
     }
     ```
 
-2. Disregard the error in node when lazy routes are requested and follow [this issue](https://github.com/angular/universal-starter/issues/175).
+2. When using Universal, disregard the error in node when lazy routes are requested and follow [this issue](https://github.com/angular/universal-starter/issues/175).
 
